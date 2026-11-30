@@ -1,4 +1,5 @@
 # Active Directory Security Monitoring Lab
+Windows Active Directory security monitoring lab focused on account activity, group membership changes, and Windows Security event analysis.
 
 ## Objective
 
