@@ -32,17 +32,19 @@ corp.local
 - MITRE ATT&CK Mapping
 - SOC Operations
 
-## Security Events Investigated
+## Security Events and Detection Coverage
 
 | Event ID | Description |
 |----------|-------------|
 | 4720 | User Account Created |
 | 4724 | Password Reset Attempt |
 | 4726 | User Account Deleted |
-| 4728 | User Added to Privileged Group |
-| 4732 | Security-Enabled Local Group Membership Change |
+| 4728 | Member Added to Security-Enabled Global Group |
+| 4732 | Security-Enabled Local Group Addition (proposed detection coverage) |
 
 ## Detection Examples
+
+The SPL queries are detection examples. The screenshot evidence demonstrates Windows Security Log and PowerShell investigations.
 
 ### User Creation Detection
 
@@ -125,7 +127,7 @@ A test user account was deleted from the Active Directory environment.
 
 ### MITRE ATT&CK
 
-**T1070 - Indicator Removal on Host**
+**T1531 - Account Access Removal (potential malicious use case)**
 
 ### Detection Logic
 
@@ -135,7 +137,7 @@ EventCode=4726
 
 ### Findings
 
-A user account deletion event was successfully recorded within the Windows Security Log and attributed to an administrative account.
+A user account deletion event was successfully recorded within the Windows Security Log. Identifying the responsible account requires reviewing the full event details.
 
 ### Recommendation
 
@@ -146,15 +148,15 @@ Monitor account deletion activity and verify all deletions are approved and docu
 
 ### Objective
 
-Investigate Active Directory privileged group membership modifications using Windows Security Event IDs 4728 and 4732.
+Investigate global security group membership additions using Event ID 4728, with proposed detection coverage for Event ID 4732.
 
 ### Action Performed
 
-A test user account was added to a privileged Active Directory security group.
+A test user account was added to an Active Directory security group.
 
 ### Active Directory Configuration
 
-The following screenshot shows the Active Directory environment containing the user account and privileged security group.
+The following screenshot shows the Active Directory environment containing the user account and security group.
 
 ![Active Directory Users and Groups](screenshots/ad_users_and_groups.png)
 
@@ -188,7 +190,7 @@ EventCode=4728 OR EventCode=4732
 
 ### Findings
 
-A privileged group membership modification was successfully identified within the Windows Security Log. The event recorded the addition of a user account to a security-enabled group.
+A global security group membership addition was successfully identified within the Windows Security Log. The event recorded the addition of a user account to a security-enabled group.
 
 ### Recommendation
 
@@ -204,7 +206,7 @@ Activities investigated included:
 - User Account Creation (Event ID 4720)
 - Password Reset Activity (Event ID 4724)
 - User Account Deletion (Event ID 4726)
-- Privileged Group Membership Changes (Event ID 4728/4732)
+- Global Security Group Membership Addition (Event ID 4728)
 
 The project provided hands-on experience with Active Directory administration, Windows Security Event analysis, PowerShell log investigation, and MITRE ATT&CK mapping from a SOC analyst perspective.
 
